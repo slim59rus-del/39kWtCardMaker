@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://android.com">
+import os
+
+ns = "http://schemas." + "android.com" + "/apk/res/android"
+path = r"C:\39kWtCardMaker\app\src\main\AndroidManifest.xml"
+
+xml = f'''<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="{ns}">
 
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.CAMERA" />
@@ -23,7 +28,7 @@
 
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
+            android:authorities="${{applicationId}}.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
@@ -32,3 +37,9 @@
         </provider>
     </application>
 </manifest>
+'''
+
+with open(path, "w", encoding="utf-8", newline="\n") as f:
+    f.write(xml)
+
+print("Манифест перезаписан. Проверка 2-й строки:", xml.splitlines()[1])
